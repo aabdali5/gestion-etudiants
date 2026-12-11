@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+ <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion des étudiants</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="container">
+<h1>Gestion des étudiants</h1>
+<form id="student-form">
+<label for="name">Nom complet</label>
+<input id="name" type="text" placeholder="Abdali">
+<label for="email">Adresse e-mail</label>
+<input id="email" type="email" placeholder="aabdali5@gmail.com">
+<button type="submit">Ajouter</button>
+</form>
+<p id="message" aria-live="polite"></p>
+<h2>Liste des étudiants</h2>
+<ul id="student-list"></ul>
+</main>
+<script src="app.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
