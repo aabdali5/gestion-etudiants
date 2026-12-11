@@ -1,11 +1,10 @@
-
-name: CI - Tests Jest
+name: CI-CD Gestion Etudiants
 
 on:
   push:
-    branches: [main]
+    branches: [ "main" ]
   pull_request:
-    branches: [main]
+    branches: [ "main" ]
 
 permissions:
   contents: read
@@ -14,19 +13,40 @@ jobs:
   tests:
     name: Tests automatises
     runs-on: ubuntu-latest
-
     steps:
       - name: Recuperer le code
         uses: actions/checkout@v4
-
       - name: Installer Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 20
           cache: npm
-
       - name: Installer les dependances
         run: npm ci
-
-      - name: Executer les tests Jest
+      - name: Executer les tests
         run: npm test
+
+  deploy:
+    name: Publier le site
+    needs: tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+      - name: Configurer GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Preparer les fichiers du site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deployer le site
+        id: deployment
+        uses: actions/deploy-pages@v4
